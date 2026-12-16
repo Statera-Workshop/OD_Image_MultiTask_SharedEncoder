@@ -8,7 +8,7 @@ Part of the Physical AI Spider Grid (PAI-SG) Phase 2 series of the Statera Worki
 
 | item | function (Taxonomy v0.8) | learning paradigm | evidence_level | S verdict (seed 777) | value |
 |---|---|---|---|---|---|
-| Shared_Visual_Encoder | M01 perception.detection (+ segmentation) | supervised (multi-task) | from_scratch | pass | 0.678 (1 seed) |
+| Shared_Visual_Encoder | M01 perception.detection (+ segmentation) | supervised (multi-task) | from_scratch | pass | 0.664 mean over 3 seeds (range 0.648 - 0.678) |
 
 ## Method
 
@@ -21,6 +21,8 @@ Paper: Multi-task shared trunk (e.g. Kokkinos, UberNet, CVPR 2017, arXiv:1609.02
 | run | seed | S verdict | metric | value | loss first 10 % -> last 10 % | GPU-h | details |
 |---|---|---|---|---|---|---|---|
 | p2x_shared | 777 | pass | mAP50_FL36_36cls | 0.678 | 7.903 -> 0.588 | 0.89 | miou37=0.418, peak_vram_gb=1.080, params=14473886 |
+| p2x_shared_s778 | 778 | pass | mAP50_FL36_36cls | 0.665 | 8.375 -> 0.589 | 0.93 | miou37=0.410, peak_vram_gb=1.080, params=14473886 |
+| p2x_shared_s779 | 779 | pass | mAP50_FL36_36cls | 0.648 | 8.631 -> 0.618 | 0.93 | miou37=0.349, peak_vram_gb=1.080, params=14473886 |
 
 Reference - detector alone:
 
@@ -29,6 +31,7 @@ Reference - detector alone:
 | base_fp32 | 777 | pass | mAP50_FL36_36cls | 0.578 | 7.828 -> 0.908 | 0.83 | sec_per_epoch=98.600, peak_vram_gb=0.840, params=14434489 |
 | base_fp32_s778 | 778 | pass | mAP50_FL36_36cls | 0.607 | 7.858 -> 0.893 | 0.83 | sec_per_epoch=98.800, peak_vram_gb=0.840, params=14434489 |
 | base_fp32_s779 | 779 | pass | mAP50_FL36_36cls | 0.587 | 7.513 -> 0.915 | 0.81 | sec_per_epoch=97.000, peak_vram_gb=0.840, params=14434489 |
+| base_fp32_s780 | 780 | pass | mAP50_FL36_36cls | 0.591 | 7.302 -> 0.915 | 0.86 | sec_per_epoch=102.600, peak_vram_gb=0.840, params=14434489 |
 
 Reference - Fast-SCNN alone:
 
@@ -36,6 +39,8 @@ Reference - Fast-SCNN alone:
 |---|---|---|---|---|---|---|---|
 | seg_fastscnn | 777 | pass | mIoU37_FL36Seg | 0.712 | 0.331 -> 0.082 | 0.58 | miou36_objects=0.704, peak_vram_gb=3.720, params=1159834 |
 | seg_fastscnn_s778 | 778 | pass | mIoU37_FL36Seg | 0.706 | 0.319 -> 0.081 | 0.58 | miou36_objects=0.698, peak_vram_gb=3.720, params=1159834 |
+| seg_fastscnn_s779 | 779 | pass | mIoU37_FL36Seg | 0.699 | 0.339 -> 0.082 | 0.58 | miou36_objects=0.690, peak_vram_gb=3.720, params=1159834 |
+| seg_fastscnn_s780 | 780 | pass | mIoU37_FL36Seg | 0.697 | 0.332 -> 0.082 | 0.57 | miou36_objects=0.689, peak_vram_gb=3.720, params=1159834 |
 
 S verdict rule: completed; training loss of the last 10 % of the steps <= 0.8 x the first 10 % (1.05 for a fine-tune that starts from a converged model, 0.95-1.0 for adaptation); value >= the job's minimum (stored in `results/<run>/result.json`). `loss.jsonl` holds every step.
 
@@ -48,7 +53,7 @@ S verdict rule: completed; training loss of the last 10 % of the steps <= 0.8 x 
 ## Reproduce
 
 ```bash
-git clone https://github.com/Statera-Workshop/OD_Image_1-Stage_CenterNet od_repo && git -C od_repo checkout f323948
+git clone https://github.com/Statera-Workshop/OD_Image_1-Stage_CenterNet od_repo && git -C od_repo checkout f323948   # FL36 generator + detector code
 export P2_ROOT=$PWD/p2 P2_OD_REPO=$PWD/od_repo   # FL36: generate with od_repo/data_processing_fl36.py into $P2_ROOT/datasets
 cd code && python data_prep.py fl36c && python data_prep.py semseg   # derived FL36-C / FL36_SemSeg
 python p2_extra.py --method shared --name p2x_shared --epochs 30 --lr 0.0001
