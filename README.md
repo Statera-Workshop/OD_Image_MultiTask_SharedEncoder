@@ -1,0 +1,63 @@
+# OD_Image_MultiTask_SharedEncoder
+
+**Phase 2 item `Shared_Visual_Encoder` - S-verification (works + converges on simple data) on FashionLetters36**
+
+Part of the Physical AI Spider Grid (PAI-SG) Phase 2 series of the Statera Working Group. This repository is at the **S level**: one setting, no tuning, seed 777 (other seeds where listed). It shows that the method runs and converges on the controlled FL36 data; it is not a benchmark, and differences smaller than the seed spread below are not evidence. The detailed verification (D) is added later.
+
+## Status
+
+| item | function (Taxonomy v0.8) | learning paradigm | evidence_level | S verdict (seed 777) | value |
+|---|---|---|---|---|---|
+| Shared_Visual_Encoder | M01 perception.detection (+ segmentation) | supervised (multi-task) | from_scratch | pass | 0.678 (1 seed) |
+
+## Method
+
+One ResNet-18 + deconvolution trunk feeds the CenterNet heads and a 37-class segmentation head (one encoder pass, two tasks). Geometric jitter off so the masks stay aligned.
+
+Paper: Multi-task shared trunk (e.g. Kokkinos, UberNet, CVPR 2017, arXiv:1609.02132)
+
+## Results (FL36 test, 1,024 images)
+
+| run | seed | S verdict | metric | value | loss first 10 % -> last 10 % | GPU-h | details |
+|---|---|---|---|---|---|---|---|
+| p2x_shared | 777 | pass | mAP50_FL36_36cls | 0.678 | 7.903 -> 0.588 | 0.89 | miou37=0.418, peak_vram_gb=1.080, params=14473886 |
+
+Reference - detector alone:
+
+| run | seed | S verdict | metric | value | loss first 10 % -> last 10 % | GPU-h | details |
+|---|---|---|---|---|---|---|---|
+| base_fp32 | 777 | pass | mAP50_FL36_36cls | 0.578 | 7.828 -> 0.908 | 0.83 | sec_per_epoch=98.600, peak_vram_gb=0.840, params=14434489 |
+| base_fp32_s778 | 778 | pass | mAP50_FL36_36cls | 0.607 | 7.858 -> 0.893 | 0.83 | sec_per_epoch=98.800, peak_vram_gb=0.840, params=14434489 |
+| base_fp32_s779 | 779 | pass | mAP50_FL36_36cls | 0.587 | 7.513 -> 0.915 | 0.81 | sec_per_epoch=97.000, peak_vram_gb=0.840, params=14434489 |
+
+Reference - Fast-SCNN alone:
+
+| run | seed | S verdict | metric | value | loss first 10 % -> last 10 % | GPU-h | details |
+|---|---|---|---|---|---|---|---|
+| seg_fastscnn | 777 | pass | mIoU37_FL36Seg | 0.712 | 0.331 -> 0.082 | 0.58 | miou36_objects=0.704, peak_vram_gb=3.720, params=1159834 |
+| seg_fastscnn_s778 | 778 | pass | mIoU37_FL36Seg | 0.706 | 0.319 -> 0.081 | 0.58 | miou36_objects=0.698, peak_vram_gb=3.720, params=1159834 |
+
+S verdict rule: completed; training loss of the last 10 % of the steps <= 0.8 x the first 10 % (1.05 for a fine-tune that starts from a converged model, 0.95-1.0 for adaptation); value >= the job's minimum (stored in `results/<run>/result.json`). `loss.jsonl` holds every step.
+
+## Weights (Release v1.0)
+
+| file | run | SHA-256 |
+|---|---|---|
+| p2x_shared_model.pth | p2x_shared | `26e4357d7b92933a96db3e04b1dfa7e18e86c2a1c45186b9e9bbe50963594ed9` |
+
+## Reproduce
+
+```bash
+git clone https://github.com/Statera-Workshop/OD_Image_1-Stage_CenterNet od_repo && git -C od_repo checkout f323948
+export P2_ROOT=$PWD/p2 P2_OD_REPO=$PWD/od_repo   # FL36: generate with od_repo/data_processing_fl36.py into $P2_ROOT/datasets
+cd code && python data_prep.py fl36c && python data_prep.py semseg   # derived FL36-C / FL36_SemSeg
+python p2_extra.py --method shared --name p2x_shared --epochs 30 --lr 0.0001
+```
+
+Environment of the results: RTX 4070 Laptop 8 GB, Ubuntu, PyTorch 2.5.1 + CUDA 12.4, torchvision 0.20.1. Detector, data, loss, post-processing and mAP50 come unchanged from Statera-Workshop/OD_Image_1-Stage_CenterNet (commit f323948); `code/` adds only the method and the per-step loss log.
+
+## Limitations
+
+- S level: one seed per row, no hyper-parameter search, short schedules (CenterNet 30 epochs; official 140).
+- FL36 is synthetic and controlled; nothing here is a robot, Jetson or driving-stack result.
+- Laptop GPU numbers (time, memory) are for reference only.

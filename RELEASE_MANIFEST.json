@@ -1,0 +1,11 @@
+{
+  "tag": "v1.0",
+  "assets": [
+    {
+      "file": "p2x_shared_model.pth",
+      "run": "p2x_shared",
+      "sha256": "26e4357d7b92933a96db3e04b1dfa7e18e86c2a1c45186b9e9bbe50963594ed9",
+      "bytes": 57993862
+    }
+  ]
+}
