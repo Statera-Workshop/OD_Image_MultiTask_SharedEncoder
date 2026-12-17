@@ -8,7 +8,7 @@ Part of the Physical AI Spider Grid (PAI-SG) Phase 2 series of the Statera Worki
 
 | item | function (Taxonomy v0.8) | learning paradigm | evidence_level | S verdict (seed 777) | value |
 |---|---|---|---|---|---|
-| Shared_Visual_Encoder | M01 perception.detection (+ segmentation) | supervised (multi-task) | from_scratch | pass | 0.664 mean over 3 seeds (range 0.648 - 0.678) |
+| Shared_Visual_Encoder | M01 perception.detection (+ segmentation) | supervised (multi-task) | from_scratch | pass | 0.654 mean over 4 seeds (range 0.625 - 0.678) |
 
 ## Method
 
@@ -23,6 +23,7 @@ Paper: Multi-task shared trunk (e.g. Kokkinos, UberNet, CVPR 2017, arXiv:1609.02
 | p2x_shared | 777 | pass | mAP50_FL36_36cls | 0.678 | 7.903 -> 0.588 | 0.89 | miou37=0.418, peak_vram_gb=1.080, params=14473886 |
 | p2x_shared_s778 | 778 | pass | mAP50_FL36_36cls | 0.665 | 8.375 -> 0.589 | 0.93 | miou37=0.410, peak_vram_gb=1.080, params=14473886 |
 | p2x_shared_s779 | 779 | pass | mAP50_FL36_36cls | 0.648 | 8.631 -> 0.618 | 0.93 | miou37=0.349, peak_vram_gb=1.080, params=14473886 |
+| p2x_shared_s780 | 780 | pass | mAP50_FL36_36cls | 0.625 | 8.066 -> 0.619 | 0.93 | miou37=0.388, peak_vram_gb=1.080, params=14473886 |
 
 Reference - detector alone:
 
