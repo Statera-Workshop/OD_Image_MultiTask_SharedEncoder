@@ -8,7 +8,7 @@ Part of the Physical AI Spider Grid (PAI-SG) Phase 2 series of the Statera Worki
 
 | item | function (Taxonomy v0.8) | learning paradigm | evidence_level | S verdict (seed 777) | value |
 |---|---|---|---|---|---|
-| Shared_Visual_Encoder | M01 perception.detection (+ segmentation) | supervised (multi-task) | from_scratch | pass | 0.634 mean over 8 seeds (range 0.596 - 0.678) |
+| Shared_Visual_Encoder | M01 perception.detection (+ segmentation) | supervised (multi-task) | from_scratch | pass | 0.630 mean over 10 seeds (range 0.596 - 0.678) |
 
 ## Method
 
@@ -28,6 +28,8 @@ Paper: Multi-task shared trunk (e.g. Kokkinos, UberNet, CVPR 2017, arXiv:1609.02
 | p2x_shared_s782 | 782 | pass | mAP50_FL36_36cls | 0.637 | 8.280 -> 0.626 | 0.92 | miou37=0.363, peak_vram_gb=1.080, params=14473886 |
 | p2x_shared_s783 | 783 | pass | mAP50_FL36_36cls | 0.605 | 8.781 -> 0.640 | 0.92 | miou37=0.302, peak_vram_gb=1.080, params=14473886 |
 | p2x_shared_s784 | 784 | pass | mAP50_FL36_36cls | 0.596 | 9.331 -> 0.667 | 0.92 | miou37=0.334, peak_vram_gb=1.080, params=14473886 |
+| p2x_shared_s785 | 785 | pass | mAP50_FL36_36cls | 0.621 | 8.232 -> 0.639 | 0.93 | miou37=0.369, peak_vram_gb=1.080, params=14473886 |
+| p2x_shared_s786 | 786 | pass | mAP50_FL36_36cls | 0.605 | 8.207 -> 0.638 | 0.92 | miou37=0.330, peak_vram_gb=1.080, params=14473886 |
 
 Reference - detector alone:
 
@@ -41,6 +43,9 @@ Reference - detector alone:
 | base_fp32_s782 | 782 | pass | mAP50_FL36_36cls | 0.568 | 7.293 -> 0.925 | 0.84 | sec_per_epoch=100.500, peak_vram_gb=0.840, params=14434489 |
 | base_fp32_s783 | 783 | pass | mAP50_FL36_36cls | 0.601 | 7.605 -> 0.879 | 0.84 | sec_per_epoch=100.400, peak_vram_gb=0.840, params=14434489 |
 | base_fp32_s784 | 784 | pass | mAP50_FL36_36cls | 0.605 | 8.330 -> 0.880 | 0.85 | sec_per_epoch=100.900, peak_vram_gb=0.840, params=14434489 |
+| base_fp32_s785 | 785 | pass | mAP50_FL36_36cls | 0.450 | 7.577 -> 1.039 | 0.87 | sec_per_epoch=103.300, peak_vram_gb=0.840, params=14434489 |
+| base_fp32_s786 | 786 | pass | mAP50_FL36_36cls | 0.610 | 7.803 -> 0.861 | 0.86 | sec_per_epoch=102.300, peak_vram_gb=0.840, params=14434489 |
+| base_fp32_s787 | 787 | pass | mAP50_FL36_36cls | 0.588 | 7.635 -> 0.921 | 0.85 | sec_per_epoch=101.900, peak_vram_gb=0.840, params=14434489 |
 
 Reference - Fast-SCNN alone:
 
@@ -54,6 +59,8 @@ Reference - Fast-SCNN alone:
 | seg_fastscnn_s782 | 782 | pass | mIoU37_FL36Seg | 0.708 | 0.325 -> 0.083 | 0.57 | miou36_objects=0.700, peak_vram_gb=3.720, params=1159834 |
 | seg_fastscnn_s783 | 783 | pass | mIoU37_FL36Seg | 0.712 | 0.324 -> 0.082 | 0.57 | miou36_objects=0.704, peak_vram_gb=3.720, params=1159834 |
 | seg_fastscnn_s784 | 784 | pass | mIoU37_FL36Seg | 0.725 | 0.318 -> 0.082 | 0.57 | miou36_objects=0.718, peak_vram_gb=3.720, params=1159834 |
+| seg_fastscnn_s785 | 785 | pass | mIoU37_FL36Seg | 0.698 | 0.327 -> 0.082 | 0.57 | miou36_objects=0.690, peak_vram_gb=3.720, params=1159834 |
+| seg_fastscnn_s786 | 786 | pass | mIoU37_FL36Seg | 0.716 | 0.322 -> 0.082 | 0.57 | miou36_objects=0.708, peak_vram_gb=3.720, params=1159834 |
 
 S verdict rule: completed; training loss of the last 10 % of the steps <= 0.8 x the first 10 % (1.05 for a fine-tune that starts from a converged model, 0.95-1.0 for adaptation); value >= the job's minimum (stored in `results/<run>/result.json`). `loss.jsonl` holds every step.
 
