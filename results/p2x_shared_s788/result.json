@@ -1,0 +1,44 @@
+{
+  "model": "p2x_shared_s788",
+  "group": "HET",
+  "stage": "S-train",
+  "metric": "mAP50_FL36_36cls",
+  "value": 0.610633498335828,
+  "baseline": 0.0,
+  "criteria": {
+    "loss_drop": 0.8,
+    "metric_min": 0.05
+  },
+  "status": "ok",
+  "reason": "",
+  "start": "2026-12-27 02:25:32",
+  "extra": {
+    "method": "shared",
+    "args": {
+      "method": "shared",
+      "name": "p2x_shared_s788",
+      "epochs": 30,
+      "lr": 0.0001,
+      "img": 608,
+      "bs": 2,
+      "accum": 4,
+      "eval_bs": 4,
+      "workers": 4,
+      "pbn_images": 1600,
+      "method_extra": "shared"
+    },
+    "params": 14473886,
+    "seg_head_params": 39397,
+    "note": "geometric jitter off (mask alignment); joint hflip",
+    "miou37": 0.36451825499534607,
+    "recall": 0.7094370725503041,
+    "train_min": 55.2,
+    "peak_vram_gb": 1.08,
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"
+  },
+  "first10_loss": 7.89518549987891,
+  "last10_loss": 0.6516208782947311,
+  "steps": 61440,
+  "gpu_h": 0.921,
+  "end": "2026-12-27 03:20:47"
+}
